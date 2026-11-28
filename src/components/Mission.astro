@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import clinicians from '../assets/clinicians-tablet.png';
+---
+
+<section id="mission" class="wrap mission">
+  <div class="mission__photo">
+    <Image
+      src={clinicians}
+      alt="Clinicians reviewing patient information on a tablet"
+      widths={[420, 640, 768]}
+      sizes="(max-width: 900px) 100vw, 620px"
+    />
+  </div>
+  <div class="mission__copy">
+    <p class="eyebrow">Who we are</p>
+    <h2 class="serif">Pioneering solutions for better healthcare delivery.</h2>
+    <p>
+      We build AI that integrates into clinical practice: technology that improves physician workflows and patient
+      outcomes, and stays intuitive and practical for everyday medical use.
+    </p>
+  </div>
+</section>
+
+<style>
+  .mission {
+    padding-bottom: 112px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .mission > div {
+    flex: 1 1 420px;
+    min-width: 0;
+    border-radius: var(--radius);
+    background: var(--navy-raised);
+  }
+  .mission__photo {
+    height: 420px;
+    overflow: hidden;
+  }
+  .mission__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mission__copy {
+    border: 1px solid var(--line-soft);
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    color: var(--text-muted);
+  }
+  .mission__copy h2 {
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 1.12;
+    color: var(--white);
+  }
+  @media (max-width: 640px) {
+    .mission {
+      padding-bottom: 72px;
+    }
+    .mission > div {
+      flex-basis: 100%;
+    }
+    .mission__photo {
+      height: 300px;
+    }
+    .mission__copy {
+      padding: 28px 24px;
+    }
+    .mission__copy h2 {
+      font-size: 30px;
+    }
+  }
+</style>

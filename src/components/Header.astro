@@ -1,0 +1,65 @@
+---
+import LogoMark from './LogoMark.astro';
+---
+
+<header class="site-header wrap">
+  <a href="/" class="brand" aria-label="Symtote AI home">
+    <LogoMark />
+    <span>SYMTOTE AI</span>
+  </a>
+  <nav aria-label="Main" class="nav">
+    <a href="#features">CESRbuddy®</a>
+    <a href="#ecosystem">Products</a>
+    <a href="#mission">About</a>
+    <a href="#join" class="btn btn--lime nav__cta">Get early access</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav a:not(.btn) {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 10px 14px;
+  }
+  .nav a:not(.btn):hover {
+    color: var(--white);
+  }
+  .nav__cta {
+    min-height: 42px;
+    padding: 0 20px;
+  }
+  @media (max-width: 640px) {
+    .nav a:not(.btn) {
+      display: none;
+    }
+  }
+</style>

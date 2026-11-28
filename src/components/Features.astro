@@ -1,0 +1,185 @@
+---
+const cards = [
+  { label: 'Collect', title: 'Letters, case histories and logs in one place.', tone: 'lime' },
+  { label: 'Signatures', title: "See who has signed, and nudge who hasn't.", tone: 'white' },
+  { label: 'Daily tracker', title: 'Small entries each day, measured against your target.', tone: 'white' },
+  { label: 'Compliant', title: 'Organised against what the regulator asks for.', tone: 'teal' },
+];
+---
+
+<section id="features" class="features">
+  <div class="wrap features__inner">
+    <div class="features__head">
+      <h2 class="serif">Built by doctors, <em>powered by AI.</em></h2>
+      <p>
+        Shaped by feedback from practising doctors. CESRbuddy® takes on the admin so you can focus on what
+        matters most: patient care.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="card card--navy card--wide">
+        <div class="card__top">
+          <p class="card__label">Roadmap</p>
+          <h3 class="serif">Know exactly where you are, and what's next.</h3>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <div class="progress__meta"><span>Portfolio progress</span><span>Example: 42%</span></div>
+          <div class="progress__track"><div class="progress__bar"></div></div>
+        </div>
+      </article>
+
+      {
+        cards.map((c) => (
+          <article class={`card card--${c.tone}`}>
+            <p class="card__label">{c.label}</p>
+            <h3 class="serif">{c.title}</h3>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    background: var(--paper);
+    color: var(--navy);
+  }
+  .features__inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .features__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .features__head h2 {
+    max-width: 700px;
+    font-weight: 300;
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .features__head p {
+    max-width: 420px;
+    color: var(--ink-muted);
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    min-height: 240px;
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .card h3 {
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .card__label {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .card__top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card--wide {
+    grid-column: span 2;
+    min-height: 280px;
+  }
+  .card--wide h3 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .card--navy {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .card--navy .card__label {
+    color: var(--lime);
+    font-weight: 400;
+  }
+  .card--lime {
+    background: var(--lime);
+    min-height: 280px;
+  }
+  .card--lime h3 {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  .card--white {
+    background: var(--white);
+    border: 1px solid var(--paper-line);
+  }
+  .card--white .card__label {
+    color: var(--teal-deep);
+  }
+  .card--teal {
+    background: var(--teal-deep);
+    color: var(--white);
+  }
+  .card--teal .card__label {
+    color: var(--lime);
+  }
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .progress__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .progress__track {
+    height: 8px;
+    border-radius: var(--pill);
+    background: var(--line-soft);
+  }
+  .progress__bar {
+    width: 42%;
+    height: 8px;
+    border-radius: var(--pill);
+    background: var(--lime);
+  }
+  @media (max-width: 960px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .features__inner {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .card--wide {
+      grid-column: auto;
+    }
+    .card {
+      min-height: 200px;
+      padding: 24px;
+    }
+  }
+</style>

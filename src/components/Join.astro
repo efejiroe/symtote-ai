@@ -1,0 +1,166 @@
+---
+// The form posts to PUBLIC_JOIN_ENDPOINT. Until that endpoint exists (see README),
+// submitting shows a "not connected yet" message instead of pretending to sign people up.
+const endpoint = import.meta.env.PUBLIC_JOIN_ENDPOINT ?? '';
+---
+
+<section id="join" class="wrap join">
+  <div class="join__panel">
+    <h2 class="serif">Ready to transform your <em>portfolio building?</em></h2>
+
+    <form class="join__form" method="post" action={endpoint || undefined} data-endpoint={endpoint} novalidate>
+      <label for="join-email">Work email</label>
+      <div class="join__row">
+        <input id="join-email" name="email" type="email" autocomplete="email" placeholder="you@nhs.net" required />
+        <button type="submit">Join the waiting list</button>
+      </div>
+
+      <!-- Spam traps: a hidden field bots fill in, and the time the form was shown. -->
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="join-website">Leave this empty</label>
+        <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="shown_at" value="" />
+
+      <p class="join__status" role="status" aria-live="polite"></p>
+      <p class="join__small">You'll also get occasional Symtote AI updates. Unsubscribe any time.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.join__form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.join__status')!;
+    const shownAt = form.querySelector<HTMLInputElement>('input[name="shown_at"]')!;
+    shownAt.value = String(Date.now());
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('#join-email')!;
+      if (!email.checkValidity()) {
+        status.textContent = 'Please enter a valid email address.';
+        email.focus();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        status.textContent = "Sign-up isn't connected yet. Please check back soon.";
+        return;
+      }
+
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      try {
+        await fetch(endpoint, { method: 'POST', body: new FormData(form) });
+        // Same message whatever the server decided, so bots learn nothing.
+        status.textContent = 'Thanks. Check your inbox to confirm your place.';
+        form.reset();
+      } catch {
+        status.textContent = 'Something went wrong. Please try again in a moment.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .join {
+    padding-bottom: 96px;
+  }
+  .join__panel {
+    background: var(--lime);
+    color: var(--navy);
+    border-radius: 28px;
+    padding: clamp(32px, 6vw, 80px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h2 {
+    flex: 1 1 440px;
+    font-weight: 300;
+    font-size: clamp(36px, 4.6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .join__form {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .join__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  input[type='email'] {
+    flex: 1 1 240px;
+    min-width: 0;
+    height: 56px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+  }
+  button {
+    height: 56px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--navy);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--teal-deep);
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .join__form :focus-visible {
+    outline-color: var(--navy);
+  }
+  .join__status {
+    min-height: 1.6em;
+    font-weight: 600;
+  }
+  .join__status:empty {
+    min-height: 0;
+  }
+  .join__small {
+    font-size: 13px;
+    color: var(--lime-ink);
+  }
+  @media (max-width: 640px) {
+    .join {
+      padding-bottom: 64px;
+    }
+    .join__panel {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    h2,
+    .join__form {
+      flex-basis: auto;
+    }
+    button {
+      width: 100%;
+    }
+  }
+</style>

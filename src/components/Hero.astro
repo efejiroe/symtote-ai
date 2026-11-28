@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import appScreens from '../assets/cesrbuddy-app.png';
+---
+
+<section class="hero">
+  <svg class="hero__lines" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 520 C 260 380, 520 660, 760 470 S 1220 300, 1460 420" stroke="#1EC6D5" stroke-opacity="0.35" stroke-width="1.5"></path>
+    <path d="M-20 545 C 270 410, 520 690, 770 495 S 1220 330, 1460 450" stroke="#1EC6D5" stroke-opacity="0.22" stroke-width="1.2"></path>
+    <path d="M-20 570 C 280 440, 530 715, 780 520 S 1230 360, 1460 480" stroke="#1EC6D5" stroke-opacity="0.15" stroke-width="1"></path>
+    <path d="M-20 300 C 300 200, 560 420, 840 300 S 1240 160, 1460 260" stroke="#C5E86C" stroke-opacity="0.18" stroke-width="1"></path>
+    <path d="M-20 330 C 310 230, 570 450, 850 330 S 1250 190, 1460 290" stroke="#C5E86C" stroke-opacity="0.1" stroke-width="1"></path>
+  </svg>
+
+  <div class="hero__copy">
+    <p class="hero__badge"><span aria-hidden="true"></span>CESRbuddy® early testing is open</p>
+    <h1 class="serif">
+      <em>Plan.</em> <em>Organise.</em><br /><span class="hero__accent">Achieve.</span>
+    </h1>
+    <p class="hero__lede">
+      The AI portfolio builder for doctors on the specialist registration route. Build a regulatory body
+      compliant portfolio without the overwhelm.
+    </p>
+    <div class="hero__actions">
+      <a href="#join" class="btn btn--lime">Sign up to test</a>
+      <a href="#features" class="btn btn--ghost">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero__stage">
+    <Image
+      src={appScreens}
+      alt="CESRbuddy app screens: roadmap calendar with days left, quick views of evidence and signatures, and a daily tracker"
+      widths={[480, 760, 1024]}
+      sizes="(max-width: 840px) 100vw, 760px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 72px var(--gutter) 0;
+    text-align: center;
+  }
+  .hero__lines {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    width: 100%;
+    height: 720px;
+    z-index: 0;
+    fill: none;
+    max-width: none;
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--pill);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .hero__badge span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  h1 {
+    font-weight: 200;
+    font-size: clamp(56px, 9vw, 132px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--white);
+  }
+  .hero__accent {
+    font-weight: 400;
+    color: var(--lime);
+  }
+  .hero__lede {
+    max-width: 620px;
+    font-size: 19px;
+    color: var(--text-muted);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .hero__actions .btn {
+    min-height: 52px;
+  }
+  .hero__stage {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 64px auto 0;
+    padding: 40px 40px 0;
+    background: var(--navy-raised);
+    border: 1px solid var(--line-soft);
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    justify-content: center;
+  }
+  .hero__stage img {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 40px;
+    }
+    .hero__lede {
+      font-size: 17px;
+    }
+    .hero__stage {
+      margin-top: 48px;
+      padding: 20px 16px 0;
+    }
+  }
+</style>
