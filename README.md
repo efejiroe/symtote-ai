@@ -36,7 +36,7 @@ src/
   styles/global.css      Design tokens (colours, type, spacing) and base styles
 ```
 
-The colours are CSS variables at the top of `src/styles/global.css`.
+The colours are CSS variables at the top of `src/styles/global.css`. See [DESIGN.md](DESIGN.md) for the full design system: colour, type, layout, components and the motion plan.
 
 ## Waiting-list form
 
